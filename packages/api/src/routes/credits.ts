@@ -1,8 +1,8 @@
-import { Router, type Router as RouterType } from 'express';
-import { z } from 'zod';
-import { prisma } from '../lib/prisma';
-import { getAuthMiddleware } from '../middleware';
-import { addCredits } from '../services/credits';
+import { Router, type Router as RouterType } from "express";
+import { z } from "zod";
+import { prisma } from "../lib/prisma";
+import { getAuthMiddleware } from "../middleware";
+import { addCredits } from "../services/credits";
 
 const router = Router();
 const requireAuth = getAuthMiddleware();
@@ -13,11 +13,11 @@ async function findUserByAuth0Id(auth0Id: string) {
 }
 
 /** GET /api/credits/balance */
-router.get('/balance', requireAuth, async (req, res, next) => {
+router.get("/balance", requireAuth, async (req, res, next) => {
   try {
     const user = await findUserByAuth0Id(req.auth!.sub);
     if (!user) {
-      res.status(404).json({ success: false, error: 'User not found' });
+      res.status(404).json({ success: false, error: "User not found" });
       return;
     }
     res.json({ success: true, data: { credits: user.credits } });
@@ -27,11 +27,11 @@ router.get('/balance', requireAuth, async (req, res, next) => {
 });
 
 /** GET /api/credits/transactions */
-router.get('/transactions', requireAuth, async (req, res, next) => {
+router.get("/transactions", requireAuth, async (req, res, next) => {
   try {
     const user = await findUserByAuth0Id(req.auth!.sub);
     if (!user) {
-      res.status(404).json({ success: false, error: 'User not found' });
+      res.status(404).json({ success: false, error: "User not found" });
       return;
     }
 
@@ -42,7 +42,7 @@ router.get('/transactions', requireAuth, async (req, res, next) => {
     const [transactions, total] = await Promise.all([
       prisma.transaction.findMany({
         where: { userId: user.id },
-        orderBy: { createdAt: 'desc' },
+        orderBy: { createdAt: "desc" },
         skip,
         take: limit,
       }),
@@ -70,21 +70,27 @@ const mockPurchaseSchema = z.object({
   amount: z.number().int().positive().max(10000),
 });
 
-/** POST /api/credits/mock-purchase */
-router.post('/mock-purchase', requireAuth, async (req, res, next) => {
+/** POST /api/credits/mock-purchase — development/test only */
+router.post("/mock-purchase", requireAuth, async (req, res, next) => {
+  // Block this endpoint in production — it grants free credits without payment
+  if (process.env.NODE_ENV === "production") {
+    res.status(404).json({ success: false, error: "Not found" });
+    return;
+  }
+
   try {
     const parsed = mockPurchaseSchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({
         success: false,
-        error: parsed.error.issues.map((i) => i.message).join(', '),
+        error: parsed.error.issues.map((i) => i.message).join(", "),
       });
       return;
     }
 
     const user = await findUserByAuth0Id(req.auth!.sub);
     if (!user) {
-      res.status(404).json({ success: false, error: 'User not found' });
+      res.status(404).json({ success: false, error: "User not found" });
       return;
     }
 

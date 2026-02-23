@@ -18,21 +18,26 @@ export const app: Express = express();
 // Security headers
 app.use(helmet());
 
-// CORS
+// CORS — restrict to known frontend origins; in production set ALLOWED_ORIGINS env var
+const allowedOrigins =
+  process.env.NODE_ENV === "production"
+    ? (process.env.ALLOWED_ORIGINS ?? "").split(",").filter(Boolean)
+    : ["http://localhost:5173", "http://localhost:3000"];
+
 app.use(
   cors({
-    origin: ["http://localhost:5173", "http://localhost:3000"],
+    origin: allowedOrigins.length > 0 ? allowedOrigins : false,
     credentials: true,
   }),
 );
 
 // Request logging
 if (process.env.NODE_ENV !== "test") {
-  app.use(morgan("dev"));
+  app.use(morgan("combined"));
 }
 
-// Body parsing
-app.use(express.json({ limit: "50mb" }));
+// Body parsing — limit to 1mb for JSON; images are base64 in settings so cap generously but not at 50mb
+app.use(express.json({ limit: "5mb" }));
 
 // Rate limiting
 app.use(rateLimiter);

@@ -1,9 +1,15 @@
 import { Router, type Router as RouterType } from "express";
+import { z } from "zod";
 import type { ToolId } from "@aistudio/shared";
 import { getAuthMiddleware } from "../../middleware";
 import { prisma } from "../../lib/prisma";
 import { enqueueTask } from "../../services/queue";
 import { getBuilder } from "../../services/prompt/builders";
+
+const generateSchema = z.object({
+  userInput: z.string().max(10000).optional(),
+  settings: z.record(z.unknown()).optional().default({}),
+});
 
 /**
  * Factory that creates a standard tool router with POST /generate endpoint.
@@ -19,6 +25,15 @@ export function createToolRouter(
   /** POST /api/aitools/:tool/generate */
   router.post("/generate", requireAuth, async (req, res, next) => {
     try {
+      const parsed = generateSchema.safeParse(req.body);
+      if (!parsed.success) {
+        res.status(400).json({
+          success: false,
+          error: parsed.error.issues.map((i) => i.message).join(', '),
+        });
+        return;
+      }
+
       const user = await prisma.user.findUnique({
         where: { auth0Id: req.auth!.sub },
       });
@@ -27,10 +42,7 @@ export function createToolRouter(
         return;
       }
 
-      const { userInput, settings = {} } = req.body as {
-        userInput?: string;
-        settings?: Record<string, unknown>;
-      };
+      const { userInput, settings } = parsed.data;
 
       // Build prompts using the tool-specific builder
       const builder = getBuilder(toolId);
