@@ -1,0 +1,70 @@
+{
+  "common": {
+    "appName": "AIStudio",
+    "home": "首页",
+    "aiTools": "AI 工具",
+    "community": "社区",
+    "pricing": "定价",
+    "history": "历史记录",
+    "signIn": "登录",
+    "signOut": "退出登录",
+    "credits": "积分",
+    "generate": "生成",
+    "download": "下载",
+    "share": "分享",
+    "loading": "加载中...",
+    "error": "出了点问题",
+    "retry": "重试",
+    "cancel": "取消",
+    "save": "保存",
+    "delete": "删除",
+    "close": "关闭",
+    "back": "返回",
+    "next": "下一步",
+    "noResults": "未找到结果",
+    "insufficientCredits": "积分不足",
+    "getMoreCredits": "获取更多积分"
+  },
+  "tools": {
+    "gif": { "name": "GIF 动图生成", "description": "通过文字提示创建动画 GIF" },
+    "ecommerce": { "name": "电商设计", "description": "产品照片和营销视觉素材" },
+    "wechat": { "name": "微信表情包", "description": "自定义微信动态贴纸" },
+    "studio": { "name": "AI 摄影棚", "description": "专业照片棚拍模拟" },
+    "aipbr": { "name": "AI PBR 材质", "description": "PBR 材质贴图生成" },
+    "travel": { "name": "旅行卡片", "description": "精美旅行目的地明信片" },
+    "pawstudio": { "name": "萌宠工作室", "description": "可爱宠物换装肖像" },
+    "hdr": { "name": "HDR 增强", "description": "HDR 图像增强处理" },
+    "xiaohongshu": { "name": "小红书封面", "description": "社交媒体封面设计" },
+    "logo": { "name": "Logo 生成器", "description": "AI 驱动的标志设计" },
+    "poster": { "name": "海报制作", "description": "创意海报生成" },
+    "avatar": { "name": "头像创作", "description": "风格化人像头像" },
+    "background": { "name": "背景生成", "description": "场景与背景生成" },
+    "texture": { "name": "纹理包", "description": "无缝纹理图案" },
+    "mockup": { "name": "样机工作室", "description": "产品样机生成" }
+  },
+  "home": {
+    "heroTitle": "用 AI 创作",
+    "heroSubtitle": "15 款强大的 AI 创作工具，为创意专业人士打造。生成动图、产品照片、材质贴图等。",
+    "heroCta": "开始创作",
+    "howItWorks": "使用流程",
+    "step1Title": "选择工具",
+    "step1Desc": "从 15 款 AI 创作工具中选择。",
+    "step2Title": "描述你的想法",
+    "step2Desc": "输入提示词或上传参考图片。",
+    "step3Title": "获取结果",
+    "step3Desc": "AI 在几秒内生成你的内容。"
+  },
+  "pricing": {
+    "title": "简单定价",
+    "subtitle": "免费开始，按需升级。",
+    "starter": "入门版",
+    "pro": "专业版",
+    "unlimited": "无限版",
+    "perMonth": "/月",
+    "mostPopular": "最受欢迎"
+  },
+  "auth": {
+    "checkingAuth": "正在验证身份...",
+    "loginRequired": "请登录以继续"
+  }
+}

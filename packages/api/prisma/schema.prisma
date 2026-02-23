@@ -1,0 +1,113 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum TransactionType {
+  PURCHASE
+  CONSUMPTION
+  REFUND
+  BONUS
+}
+
+enum TaskStatus {
+  PENDING
+  PROCESSING
+  SUCCESS
+  FAILED
+}
+
+model User {
+  id        String   @id @default(cuid())
+  auth0Id   String   @unique
+  email     String   @unique
+  name      String?
+  avatarUrl String?
+  credits   Int      @default(0)
+  role      Role     @default(USER)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  transactions Transaction[]
+  tasks        Task[]
+  shares       Share[]
+}
+
+model Transaction {
+  id          String          @id @default(cuid())
+  userId      String
+  type        TransactionType
+  amount      Int
+  balance     Int
+  description String?
+  toolType    String?
+  taskId      String?
+  createdAt   DateTime        @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId, createdAt])
+}
+
+model Task {
+  id           String     @id @default(cuid())
+  userId       String
+  toolType     String
+  feature      String?
+  status       TaskStatus @default(PENDING)
+  progress     Int        @default(0)
+  message      String?
+  input        Json
+  result       Json?
+  error        String?
+  aiProvider   String?
+  creditsCost  Int        @default(0)
+  startedAt    DateTime?
+  completedAt  DateTime?
+  createdAt    DateTime   @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId, status])
+  @@index([status, createdAt])
+}
+
+model Share {
+  id           String   @id @default(cuid())
+  userId       String
+  toolType     String
+  imageUrl     String
+  thumbnailUrl String?
+  gifUrl       String?
+  userPrompt   String?
+  tags         String[]
+  viewCount    Int      @default(0)
+  useCount     Int      @default(0)
+  isPublic     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([toolType, createdAt])
+  @@index([createdAt])
+}
+
+model Announcement {
+  id       String   @id @default(cuid())
+  title    String
+  content  String
+  type     String   @default("info")
+  isActive Boolean  @default(true)
+  startAt  DateTime?
+  endAt    DateTime?
+  createdAt DateTime @default(now())
+}

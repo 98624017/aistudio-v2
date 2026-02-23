@@ -1,0 +1,70 @@
+{
+  "common": {
+    "appName": "AIStudio",
+    "home": "Home",
+    "aiTools": "AI Tools",
+    "community": "Community",
+    "pricing": "Pricing",
+    "history": "History",
+    "signIn": "Sign In",
+    "signOut": "Sign Out",
+    "credits": "Credits",
+    "generate": "Generate",
+    "download": "Download",
+    "share": "Share",
+    "loading": "Loading...",
+    "error": "Something went wrong",
+    "retry": "Retry",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "close": "Close",
+    "back": "Back",
+    "next": "Next",
+    "noResults": "No results found",
+    "insufficientCredits": "Insufficient credits",
+    "getMoreCredits": "Get More Credits"
+  },
+  "tools": {
+    "gif": { "name": "GIF Generator", "description": "Create animated GIFs from text prompts" },
+    "ecommerce": { "name": "E-commerce Design", "description": "Product photos and marketing visuals" },
+    "wechat": { "name": "WeChat Emoji", "description": "Custom animated stickers for WeChat" },
+    "studio": { "name": "AI Studio", "description": "Professional photo studio simulation" },
+    "aipbr": { "name": "AI PBR", "description": "PBR material texture generation" },
+    "travel": { "name": "Travel Card", "description": "Beautiful travel postcards from destinations" },
+    "pawstudio": { "name": "Paw Studio", "description": "Cute pet portraits with costumes" },
+    "hdr": { "name": "HDR Enhance", "description": "HDR image enhancement and processing" },
+    "xiaohongshu": { "name": "Xiaohongshu", "description": "Social media cover designs" },
+    "logo": { "name": "Logo Generator", "description": "AI-powered logo design" },
+    "poster": { "name": "Poster Maker", "description": "Creative poster generation" },
+    "avatar": { "name": "Avatar Creator", "description": "Stylized portrait avatars" },
+    "background": { "name": "Background Gen", "description": "Scene and background generation" },
+    "texture": { "name": "Texture Pack", "description": "Seamless texture patterns" },
+    "mockup": { "name": "Mockup Studio", "description": "Product mockup generation" }
+  },
+  "home": {
+    "heroTitle": "Create with AI",
+    "heroSubtitle": "15 powerful AI tools for creative professionals. Generate GIFs, product photos, materials, and more.",
+    "heroCta": "Start Creating",
+    "howItWorks": "How It Works",
+    "step1Title": "Choose a Tool",
+    "step1Desc": "Select from 15 AI-powered creative tools.",
+    "step2Title": "Describe Your Vision",
+    "step2Desc": "Enter a prompt or upload reference images.",
+    "step3Title": "Get Results",
+    "step3Desc": "AI generates your content in seconds."
+  },
+  "pricing": {
+    "title": "Simple Pricing",
+    "subtitle": "Start free, upgrade when you need more.",
+    "starter": "Starter",
+    "pro": "Pro",
+    "unlimited": "Unlimited",
+    "perMonth": "/month",
+    "mostPopular": "Most Popular"
+  },
+  "auth": {
+    "checkingAuth": "Checking authentication...",
+    "loginRequired": "Please sign in to continue"
+  }
+}
